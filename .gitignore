@@ -1,0 +1,10 @@
+# Xcode 本地状态与构建产物
+.DS_Store
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult/
+
+# 本地 Android 参考工程
+/external/
