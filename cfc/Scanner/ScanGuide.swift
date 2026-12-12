@@ -1,12 +1,14 @@
 import SwiftUI
 
 struct ScanGuide: View {
+    var color: Color = .white
+
     var body: some View {
         GeometryReader { geometry in
             let side = min(geometry.size.width, geometry.size.height)
             let corners = Self.path(in: geometry.size)
             corners.stroke(.black, lineWidth: side * 3 / 256)
-            corners.stroke(.white, lineWidth: side / 128)
+            corners.stroke(color, lineWidth: side / 128)
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
@@ -31,6 +33,6 @@ struct ScanGuide: View {
     }
 }
 
-#Preview("取景框", traits: .landscapeRight) {
+#Preview("取景框", traits: .portrait) {
     ScanGuide().background(.black).ignoresSafeArea()
 }

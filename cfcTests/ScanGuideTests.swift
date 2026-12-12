@@ -5,6 +5,8 @@ import Testing
 @MainActor
 struct ScanGuideTests {
     @Test(arguments: [
+        CGSize(width: 393, height: 852),
+        CGSize(width: 375, height: 667),
         CGSize(width: 852, height: 393),
         CGSize(width: 667, height: 375),
         CGSize(width: 512, height: 512),
@@ -19,10 +21,10 @@ struct ScanGuideTests {
 
     @Test
     func guideLeavesTheCenterOpen() {
-        let path = ScanGuide.path(in: CGSize(width: 800, height: 400))
+        let path = ScanGuide.path(in: CGSize(width: 400, height: 800))
         let stroke = path.strokedPath(StrokeStyle(lineWidth: 4))
-        #expect(stroke.contains(CGPoint(x: 220, y: 12.5)))
-        #expect(!stroke.contains(CGPoint(x: 400, y: 12.5)))
-        #expect(!stroke.contains(CGPoint(x: 400, y: 200)))
+        #expect(stroke.contains(CGPoint(x: 20, y: 212.5)))
+        #expect(!stroke.contains(CGPoint(x: 200, y: 212.5)))
+        #expect(!stroke.contains(CGPoint(x: 200, y: 400)))
     }
 }

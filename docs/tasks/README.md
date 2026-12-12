@@ -19,7 +19,9 @@ docs/tasks/
 
 | 分类 | 编号 | 任务 | 优先级 | 状态 | 下一步 | 并入的编号 |
 | --- | --- | --- | --- | --- | --- | --- |
-| 相机 | [FEAT-002](active/FEAT-002-camera-preview.md) | 相机授权、横屏预览与取景框 | P1 | 阻塞 | 在 iPhone 上验证授权恢复、旋转及前后台切换 | — |
+| 相机 | [FEAT-002](active/FEAT-002-camera-preview.md) | 相机授权、固定竖屏与取景框 | P1 | 阻塞 | 在 iPhone 上验证竖屏锁定、授权恢复和前后台切换 | — |
+| 接收 | [FEAT-006](active/FEAT-006-receive-files.md) | 扫描动态码并导出接收文件 | P1 | 阻塞 | iPhone 飞行模式实测扫描、导出和文件比对 | — |
+| 发送 | [FEAT-007](active/FEAT-007-send-files.md) | 离线选择文件并展示动态码 | P1 | 阻塞 | 用 Android 扫描 iPhone 画面并比对文件 | — |
 
 ## 已归档任务
 

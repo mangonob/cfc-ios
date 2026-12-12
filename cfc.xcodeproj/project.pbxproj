@@ -260,38 +260,66 @@
 		CCC000000000000000000024 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				DEVELOPMENT_TEAM = 658Q7J5C89;
 				ENABLE_PREVIEWS = YES;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"IOS=1",
+					"ZSTD_DISABLE_ASM=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/cfc/Codec/Vendor",
+					"$(SRCROOT)/cfc/Codec/Vendor/libcorrect/include",
+					"$(SRCROOT)/cfc/Codec/Vendor/wirehair/include",
+				);
 				INFOPLIST_KEY_CFBundleDisplayName = cfc;
 				INFOPLIST_KEY_NSCameraUsageDescription = "使用后置相机扫描动态 cimbar 码以接收文件。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.cfc;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OBJC_BRIDGING_HEADER = cfc/Codec/Cimbar.h;
 			};
 			name = Debug;
 		};
 		CCC000000000000000000025 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				DEVELOPMENT_TEAM = 658Q7J5C89;
 				ENABLE_PREVIEWS = YES;
+				GCC_OPTIMIZATION_LEVEL = 2;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"IOS=1",
+					"ZSTD_DISABLE_ASM=1",
+				);
+				HEADER_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/cfc/Codec/Vendor",
+					"$(SRCROOT)/cfc/Codec/Vendor/libcorrect/include",
+					"$(SRCROOT)/cfc/Codec/Vendor/wirehair/include",
+				);
 				INFOPLIST_KEY_CFBundleDisplayName = cfc;
 				INFOPLIST_KEY_NSCameraUsageDescription = "使用后置相机扫描动态 cimbar 码以接收文件。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.example.cfc;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_OBJC_BRIDGING_HEADER = cfc/Codec/Cimbar.h;
 			};
 			name = Release;
 		};

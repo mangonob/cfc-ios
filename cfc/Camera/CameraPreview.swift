@@ -14,7 +14,7 @@ struct CameraPreview: UIViewRepresentable {
 
     func updateUIView(_ view: PreviewView, context: Context) {
         if isRunning {
-            view.alignPreview()
+            view.alignPortraitPreview()
         }
     }
 
@@ -22,24 +22,11 @@ struct CameraPreview: UIViewRepresentable {
         override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
         var previewLayer: AVCaptureVideoPreviewLayer { layer as! AVCaptureVideoPreviewLayer }
 
-        private var rotation: AVCaptureDevice.RotationCoordinator?
-        private var observation: NSKeyValueObservation?
-
-        func alignPreview() {
-            if rotation == nil,
-               let input = previewLayer.connection?.inputPorts.first?.input as? AVCaptureDeviceInput {
-                let coordinator = AVCaptureDevice.RotationCoordinator(device: input.device, previewLayer: previewLayer)
-                rotation = coordinator
-                observation = coordinator.observe(\.videoRotationAngleForHorizonLevelPreview) { [weak self] _, _ in
-                    Task { @MainActor in self?.applyRotation() }
-                }
-            }
-            applyRotation()
-        }
-
-        private func applyRotation() {
+        func alignPortraitPreview() {
+            // 仅将 iPhone 后置广角相机的预览转为竖屏，保留解码帧的原始方向。
+            let angle: CGFloat = 90
             guard let connection = previewLayer.connection,
-                  let angle = rotation?.videoRotationAngleForHorizonLevelPreview,
+                  connection.videoRotationAngle != angle,
                   connection.isVideoRotationAngleSupported(angle) else { return }
             connection.videoRotationAngle = angle
         }
