@@ -28,6 +28,7 @@ docs/tasks/
 | [BUILD-001](archive/BUILD-001-project-initialization.md) | 初始化 Swift 6 与 Xcode 工程 | 已完成 | — |
 | [DOCS-003](archive/DOCS-003-repository-guidelines.md) | 中文仓库指南与 Memory Bank 规则 | 已完成 | — |
 | [DOCS-004](archive/DOCS-004-task-management.md) | 接入任务台账与 Xcode 文档导航 | 已完成 | — |
+| [DOCS-005](archive/DOCS-005-initialize-memory-bank.md) | 初始化 Cline Memory Bank | 已完成 | — |
 
 ## 编号前缀
 
