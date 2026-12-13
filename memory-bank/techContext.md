@@ -13,11 +13,13 @@
 | 受限命令行环境中，Swift 宏插件启动时出现 `sandbox_apply: Operation not permitted`，随后报宏实现缺失。 | 在该环境的单次构建命令中为 Swift 编译器加 `-Xfrontend -disable-sandbox` 后构建通过。此参数未写入工程，普通 Xcode 构建无需照搬。 |
 | `simctl` 无法连接 CoreSimulatorService。 | 通用模拟器目标仍可执行 `build-for-testing`。在 Mac 单独编译编解码层、文件处理和取景框后可运行 Swift Testing，无法覆盖 iOS 生命周期、系统文件面板或实机相机。 |
 
-## 本地参考副本
+## 上游版本与依赖
 
-2026-12-13 核查 `external/cfc-0.6.8/` 时，`.gitmodules` 指向的 `app/src/main/assets/` 为空。Android 的 `app/build.gradle` 在构建前检查 `index.html` 和指定版本的 WASM 摘要。未执行 Android 构建。iOS 采用本地原生编码，避免依赖缺失的发送页资源。
+按用户要求，项目默认采用 [MIT 许可证](../LICENSE)。libcimbar 源文件及其修改仍适用 MPL 2.0，第三方组件沿用各自的许可证。范围见 [DOCS-013](../docs/tasks/archive/DOCS-013-mit-license.md)。
 
-用户提供的 [libcimbar](https://github.com/sz3/libcimbar) 用于对照。工程内的 [Vendor](../cfc/Codec/Vendor/) 来自 Android 0.6.8 的 `app/src/cpp/libcimbar/src/{lib,third_party_lib}` 子集，直接编译 C 和 C++17。保留[第三方声明](../cfc/ThirdPartyNotices.txt)。更新时核对定位器、Wirehair 初始化、位宽和长度检查的本地修改，复测已有样本。构建无需 OpenCV、JNI、网络或 `external/`。
+移植基准是 [sz3/cfc v0.6.8](https://github.com/sz3/cfc/tree/v0.6.8)。iOS 采用原生编解码，构建时无需 Android 工程、发送页的 WASM 资源、OpenCV 或 JNI。
+
+[Vendor](../cfc/Codec/Vendor/) 选用该版本随附的 [libcimbar 源码](https://github.com/sz3/cfc/tree/v0.6.8/app/src/cpp/libcimbar/src)中 `lib` 和 `third_party_lib` 的部分文件，直接编译 C 和 C++17。对照 [sz3/libcimbar](https://github.com/sz3/libcimbar) 更新时，核对定位器、Wirehair 初始化、位宽和长度检查的本地修改，保留[第三方声明](../cfc/ThirdPartyNotices.txt)并复测已有样本。
 
 ## 编解码经验与限制
 

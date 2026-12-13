@@ -16,7 +16,7 @@
 ## 验收标准
 
 - [x] Xcode 可识别 `cfc`、`cfcTests` 两个目标及共享的 `cfc` Scheme。
-- [x] Debug、Release 均使用 Swift 6，移除本地参考目录后仍可构建应用和测试包。
+- [x] Debug、Release 均使用 Swift 6，仅使用本仓库的源码即可构建应用和测试包。
 
 ## 实施记录
 
@@ -24,7 +24,7 @@
 
 ## 验证记录
 
-- 2026-12-13 初始化时使用 Xcode 27.1。在不含 `external/` 的副本中，模拟器 Debug 的 `build-for-testing` 与未签名 iPhone Release 构建均通过。受限环境下仅为验证命令添加 Swift 宏编译参数，未写入工程。未运行真机。
+- 2026-12-13 初始化时使用 Xcode 27.1。独立构建 iOS 工程时，模拟器 Debug 的 `build-for-testing` 与未签名 iPhone Release 构建均通过。受限环境下仅为验证命令添加 Swift 宏编译参数，未写入工程。未运行真机。
 
 ## 阻塞与依赖
 

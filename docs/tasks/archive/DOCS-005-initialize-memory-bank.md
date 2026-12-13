@@ -21,7 +21,7 @@
 
 ## 实施记录
 
-- 2026-12-13 核对初始提交 `038b75b`、会话记录、Android 0.6.8 本地副本及任务台账。[DOCS-003](DOCS-003-repository-guidelines.md) 已定义维护规则，本次建立[项目简报](../../../memory-bank/projectbrief.md)和[当前上下文](../../../memory-bank/activeContext.md)等六份记忆。
+- 2026-12-13 核对初始提交 `038b75b`、会话记录、[sz3/cfc v0.6.8 源码](https://github.com/sz3/cfc/tree/v0.6.8)及任务台账。[DOCS-003](DOCS-003-repository-guidelines.md) 已定义维护规则，本次建立[项目简报](../../../memory-bank/projectbrief.md)和[当前上下文](../../../memory-bank/activeContext.md)等六份记忆。
 
 ## 验证记录
 

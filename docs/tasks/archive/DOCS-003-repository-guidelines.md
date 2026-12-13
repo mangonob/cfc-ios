@@ -15,7 +15,7 @@
 
 ## 验收标准
 
-- [x] [仓库指南](../../../AGENTS.md) 指向当前 Xcode 工程和 Android 0.6.8 参考路径。
+- [x] [仓库指南](../../../AGENTS.md) 指向当前 Xcode 工程和移植来源 [sz3/cfc v0.6.8](https://github.com/sz3/cfc/tree/v0.6.8)。
 - [x] [Memory Bank](../../../AGENTS.md#memory-bank) 包含六个核心文件的职责、恢复步骤、更新条件、维护原则和操作指令。
 
 ## 实施记录

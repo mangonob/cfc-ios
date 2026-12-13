@@ -2,9 +2,9 @@
 
 ## 项目目标
 
-将 `external/cfc-0.6.8/` 中的 Android 应用 CameraFileCopy 移植到 iOS。接收端通过相机读取动态 cimbar 码，在本地还原文件，飞行模式下也应能工作。开发沟通、文档和界面文案使用简体中文。
+本项目移植自 Android 应用 CameraFileCopy（[sz3/cfc v0.6.8](https://github.com/sz3/cfc/tree/v0.6.8)）。接收端通过相机读取动态 cimbar 码，在本地还原文件，飞行模式下也应能工作。开发沟通、内部文档和界面源文案使用简体中文。同步维护[英文 README](README.md) 和[简体中文 README](README.zh-CN.md)。
 
-当前工程已接入相机授权、横屏预览和取景框。模式识别、解码、文件导出和发送端尚待移植。
+当前 iPhone 应用固定竖屏，支持自动识别模式、解码和导出文件。发送入口暂时停用。
 
 ## 任务台账
 
@@ -80,11 +80,11 @@
 
 ## 移植参考
 
-`external/` 仅供本地对照，已被 Git 忽略。不要修改参考工程，也不要让 iOS 构建依赖该目录。以下路径相对于 `external/cfc-0.6.8/app/src/`。
+对照 [sz3/cfc](https://github.com/sz3/cfc) 的固定版本核查行为。以下路径相对于 [v0.6.8 的 app/src/](https://github.com/sz3/cfc/tree/v0.6.8/app/src)。构建 iOS 工程无需下载 Android 工程。
 
 - `main/java/org/cimbar/camerafilecopy/` 中的 `MainActivity.java` 处理接收和保存，`WebViewActivity.java` 负责发送。
 - `cpp/cfc-cpp/jni.cpp` 处理帧输入、取景框和进度。`MultiThreadedDecoder.h` 定义自动探测顺序，依次为 4C、Bu、Bm、B，对应 4、66、67、68。
-- `cpp/libcimbar/` 包含编解码实现。接入原生库前核对依赖和许可证，保留所需声明。
+- `cpp/libcimbar/` 包含该版本随附的 [libcimbar](https://github.com/sz3/libcimbar) 编解码实现。更新 [iOS 采用的源码子集](cfc/Codec/Vendor/)时核对依赖和许可证，保留[第三方声明](cfc/ThirdPartyNotices.txt)。
 
 ## 构建与运行
 
@@ -106,6 +106,6 @@ xcodebuild -project cfc.xcodeproj -scheme cfc -destination 'generic/platform=iOS
 
 ## 测试与提交
 
-用 `@Test` 和 `#expect` 验证行为，测试名描述预期结果，如 `guideStaysCenteredAndSquare`。相机改动需在真机检查首次授权、拒绝后恢复、横屏旋转和前后台切换。解码接入后，在飞行模式下接收已知文件，逐字节比对结果。
+用 `@Test` 和 `#expect` 验证行为，测试名描述预期结果，如 `guideScalesWithPreview`。相机改动需在真机检查首次授权、拒绝后恢复、竖屏锁定和前后台切换。解码改动需在飞行模式下接收已知文件，逐字节比对结果。
 
 每次提交聚焦一个改动，用简短动宾短语概括，例如“修复横屏预览方向”。合并请求说明改动、关联问题和验证结果，界面改动附截图。

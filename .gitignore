@@ -5,6 +5,3 @@ xcuserdata/
 DerivedData/
 build/
 *.xcresult/
-
-# 本地 Android 参考工程
-/external/

@@ -2,7 +2,7 @@
 
 ## 2026-12-13 交接
 
-首版离线收发及固定正向竖屏已在 `461a465` 接入，协议以 Android 0.6.8 所附版本为准。已按用户要求设置[应用图标和纯黑启动屏](../docs/tasks/archive/DESIGN-008-app-icon-launch-screen.md)。仓库指南中的横屏描述和早期移植进度已过时，当前状态见[任务索引](../docs/tasks/README.md)和[进度](progress.md)。
+首版离线收发及固定正向竖屏已在 `461a465` 接入，协议以 [sz3/cfc v0.6.8](https://github.com/sz3/cfc/tree/v0.6.8) 随附的 libcimbar 为准。已按用户要求设置[应用图标和纯黑启动屏](../docs/tasks/archive/DESIGN-008-app-icon-launch-screen.md)。当前状态见[任务索引](../docs/tasks/README.md)和[进度](progress.md)。
 
 已按用户提供的 Figma 稿重构接收页。后续用户要求暂停保持实时预览，关闭导出窗口后自动重收，并因误触暂时停用发送。[FEAT-009](../docs/tasks/active/FEAT-009-receiver-interface.md) 待真机验证取景、暂停续收、保存与取消后的同码重收，以及大字号滚动。
 

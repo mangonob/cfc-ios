@@ -2,9 +2,9 @@
 
 ## 用户明确的方向
 
-将 Android CameraFileCopy 移植到 iOS，以用户指定的 `external/cfc-0.6.8/` 为对照。接收目标是用相机从另一块屏幕上的动态 cimbar 码还原文件。具体行为见[产品规则](productContext.md)，已验证的范围见[进度](progress.md)。
+按用户指定的 [sz3/cfc v0.6.8](https://github.com/sz3/cfc/tree/v0.6.8) 将 Android 应用 CameraFileCopy 移植到 iOS。接收目标是用相机从另一块屏幕上的动态 cimbar 码还原文件。具体行为见[产品规则](productContext.md)，已验证的范围见[进度](progress.md)。
 
-用户指定 Swift 6，并在初始化时专门补充「使用 Xcode project 管理项目」。新增目标、依赖或构建设置时，以原生 `cfc.xcodeproj` 为工程入口。项目沟通、文档和界面文案使用简体中文。
+用户指定 Swift 6，并在初始化时专门补充「使用 Xcode project 管理项目」。新增目标、依赖或构建设置时，以原生 `cfc.xcodeproj` 为工程入口。项目沟通、内部文档和界面源文案使用简体中文。用户要求多语言 Markdown 兼容 GitHub，根目录的 [README.md](../README.md) 为英文入口，[README.zh-CN.md](../README.zh-CN.md) 为简体中文译本，两份文档通过相对链接互相跳转。
 
 ## 长期协作偏好
 

@@ -35,6 +35,8 @@ docs/tasks/
 | [DOCS-004](archive/DOCS-004-task-management.md) | 接入任务台账与 Xcode 文档导航 | 已完成 | — |
 | [DOCS-005](archive/DOCS-005-initialize-memory-bank.md) | 初始化 Cline Memory Bank | 已完成 | — |
 | [DESIGN-008](archive/DESIGN-008-app-icon-launch-screen.md) | 设置应用图标与纯黑启动屏 | 已完成 | — |
+| [DOCS-012](archive/DOCS-012-bilingual-readme.md) | 统一上游来源并编写中英文 README | 已完成 | — |
+| [DOCS-013](archive/DOCS-013-mit-license.md) | 添加 MIT 开源声明 | 已完成 | — |
 
 ## 编号前缀
 
