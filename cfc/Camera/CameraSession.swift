@@ -17,9 +17,7 @@ actor CameraSession {
         layer.session = session
     }
 
-    func start(
-        mode: CimbarMode?, previousID: UInt32, events: AsyncStream<ScanEvent>.Continuation
-    ) async -> State {
+    func start(feed: CameraFeed, previewOnly: Bool) async -> State {
         guard let camera = AVCaptureDevice.default(.builtInWideAngleCamera, for: .video, position: .back) else {
             return .unavailable
         }
@@ -60,14 +58,19 @@ actor CameraSession {
             }
             session.addOutput(output)
         }
-        guard let frames = CameraFrames(mode: mode, previousID: previousID, events: events) else {
+        if frames?.feedID != feed.id {
+            frames = CameraFrames(feed: feed)
+        }
+        guard let frames else {
+            stop()
             return .unavailable
         }
-        self.frames = frames
-        output.setSampleBufferDelegate(frames, queue: frameQueue)
-        if Task.isCancelled {
-            stop()
-            return .stopped
+        guard !Task.isCancelled else { return .stopped }
+        // 预览层和解码输出独立。暂停接收只断开后者，保留当前解码器。
+        if previewOnly {
+            output.setSampleBufferDelegate(nil, queue: nil)
+        } else {
+            output.setSampleBufferDelegate(frames, queue: frameQueue)
         }
         if !session.isRunning {
             session.startRunning()
@@ -75,11 +78,15 @@ actor CameraSession {
         return session.isRunning ? .running : .unavailable
     }
 
-    func stop() {
+    func suspend() {
         output.setSampleBufferDelegate(nil, queue: nil)
-        frames = nil
         if session.isRunning {
             session.stopRunning()
         }
+    }
+
+    func stop() {
+        suspend()
+        frames = nil
     }
 }

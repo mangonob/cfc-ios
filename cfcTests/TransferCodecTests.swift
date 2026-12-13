@@ -38,19 +38,21 @@ struct TransferCodecTests {
         let encoder = try TransferEncoder(data: original, name: "payload", mode: mode)
         let decoder = try #require(TransferDecoder(mode: nil))
         let first = try encoder.nextFrame()
-        guard case let .progress(detected, progress, _) = read(first, using: decoder, from: encoder),
-              case let .progress(_, repeated, _) = read(first, using: decoder, from: encoder) else {
+        guard case let .progress(detected, progress) = read(first, using: decoder, from: encoder),
+              case let .progress(_, repeated) = read(first, using: decoder, from: encoder) else {
             Issue.record("分块不完整时应继续接收")
             return
         }
         #expect(detected == mode)
-        #expect(progress > 0 && progress < 1)
+        #expect(progress.received > 0 && progress.received < progress.total)
+        #expect(progress.fraction == Double(progress.received) / Double(progress.total))
         #expect(repeated == progress)
 
         // 丢掉一帧，确认可通过后续冗余分块恢复。
         _ = try encoder.nextFrame()
         for _ in 0..<20 {
-            if case let .received(_, _, file) = try read(encoder.nextFrame(), using: decoder, from: encoder) {
+            if case let .received(id, _, file) = try read(encoder.nextFrame(), using: decoder, from: encoder) {
+                #expect(id == progress.id)
                 #expect(file.data == original)
                 return
             }

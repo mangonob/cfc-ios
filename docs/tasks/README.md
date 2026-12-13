@@ -21,7 +21,10 @@ docs/tasks/
 | --- | --- | --- | --- | --- | --- | --- |
 | 相机 | [FEAT-002](active/FEAT-002-camera-preview.md) | 相机授权、固定竖屏与取景框 | P1 | 阻塞 | 在 iPhone 上验证竖屏锁定、授权恢复和前后台切换 | — |
 | 接收 | [FEAT-006](active/FEAT-006-receive-files.md) | 扫描动态码并导出接收文件 | P1 | 阻塞 | iPhone 飞行模式实测扫描、导出和文件比对 | — |
-| 发送 | [FEAT-007](active/FEAT-007-send-files.md) | 离线选择文件并展示动态码 | P1 | 阻塞 | 用 Android 扫描 iPhone 画面并比对文件 | — |
+| 发送 | [FEAT-007](active/FEAT-007-send-files.md) | 离线选择文件并展示动态码 | P1 | 阻塞 | 用户暂时停用发送入口，恢复后再做跨端验收 | — |
+| 交互 | [FEAT-009](active/FEAT-009-receiver-interface.md) | 按设计稿重构接收页与暂停续收 | P1 | 阻塞 | 真机验证按钮过渡居中、暂停预览、重收和空闲误触 | — |
+| 接收 | [FEAT-010](active/FEAT-010-slide-to-cancel.md) | 暂停后按住并右滑取消接收 | P1 | 阻塞 | 真机验证触及即淡入、跟手拖动、松手淡出和重新识别 | — |
+| 交互 | [FEAT-011](active/FEAT-011-settings.md) | 设置入口、主题与应用语言 | P1 | 阻塞 | 真机复测返回阴影、切换语言、偏好恢复和入口禁用状态 | — |
 
 ## 已归档任务
 

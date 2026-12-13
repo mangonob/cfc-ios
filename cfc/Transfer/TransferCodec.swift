@@ -46,8 +46,17 @@ nonisolated enum TransferFailure: Error, Sendable {
     }
 }
 
+nonisolated struct TransferProgress: Sendable, Equatable {
+    let id: UInt32
+    let received: Int
+    let total: Int
+
+    // 喷泉码可能需要额外的冗余块，完成解码前不报告 100%。
+    var fraction: Double { min(0.99, Double(received) / Double(total)) }
+}
+
 nonisolated enum ScanEvent: Sendable {
-    case progress(CimbarMode, Float, Bool)
+    case progress(CimbarMode, TransferProgress)
     case received(UInt32, CimbarMode, ReceivedFile)
     case failed(UInt32, TransferFailure)
 }
@@ -74,13 +83,15 @@ nonisolated final class TransferDecoder {
         if result.state < 0 {
             return .failed(result.transferID, result.state == -2 ? .tooLarge : .decoding)
         }
-        guard result.chunks > 0, let mode = CimbarMode(rawValue: result.mode) else { return nil }
+        guard result.totalBytes > 0, let mode = CimbarMode(rawValue: result.mode) else { return nil }
         if result.state == 1 {
             let bytes = result.data.map { Data(bytes: $0, count: result.length) } ?? Data()
             let name = result.name.flatMap { String(validatingCString: $0) } ?? ""
             return .received(result.transferID, mode, ReceivedFile(name: name, data: bytes))
         }
-        return .progress(mode, result.progress, result.chunks * 10 >= result.capacity * 7)
+        return .progress(mode, TransferProgress(
+            id: result.transferID, received: result.receivedBytes, total: result.totalBytes
+        ))
     }
 }
 

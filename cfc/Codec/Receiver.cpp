@@ -94,10 +94,10 @@ struct CFCReceiver {
                     active = meta.id();
                 }
                 mode = result.mode = candidate;
-                result.capacity = g.blocks;
-                ++result.chunks;
+                result.transferID = active;
+                result.totalBytes = length;
                 if (!decoder->decode(meta.block_id(),bytes.data()+6,g.payload)) {
-                    result.progress = std::min(.99f, float(decoder->progress()) / needed);
+                    result.receivedBytes = std::min(result.totalBytes, decoder->progress() * g.payload);
                     continue;
                 }
 
@@ -106,9 +106,9 @@ struct CFCReceiver {
                 restored.clear();
                 name.clear();
                 result.state = packed ? unpack(*packed,name,restored) : -1;
-                result.transferID = previous = active;
+                previous = active;
                 if (result.state == 1) {
-                    result.progress = 1;
+                    result.receivedBytes = length;
                     result.data = restored.data();
                     result.length = restored.size();
                     result.name = name.c_str();

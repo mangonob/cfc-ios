@@ -4,27 +4,18 @@ import Testing
 
 @MainActor
 struct ScanGuideTests {
-    @Test(arguments: [
-        CGSize(width: 393, height: 852),
-        CGSize(width: 375, height: 667),
-        CGSize(width: 852, height: 393),
-        CGSize(width: 667, height: 375),
-        CGSize(width: 512, height: 512),
-    ])
-    func guideStaysCenteredAndSquare(size: CGSize) {
-        let bounds = ScanGuide.path(in: size).boundingRect
-        #expect(bounds.midX == size.width / 2)
-        #expect(bounds.midY == size.height / 2)
-        #expect(bounds.width == bounds.height)
-        #expect(bounds.height == min(size.width, size.height) * 15 / 16)
+    @Test
+    func guideMatchesDesignWithinSquarePreview() {
+        let bounds = ScanGuide.bounds(in: CGSize(width: 362, height: 362))
+        #expect(bounds == CGRect(x: 43, y: 35, width: 276, height: 276))
     }
 
-    @Test
-    func guideLeavesTheCenterOpen() {
-        let path = ScanGuide.path(in: CGSize(width: 400, height: 800))
-        let stroke = path.strokedPath(StrokeStyle(lineWidth: 4))
-        #expect(stroke.contains(CGPoint(x: 20, y: 212.5)))
-        #expect(!stroke.contains(CGPoint(x: 200, y: 212.5)))
-        #expect(!stroke.contains(CGPoint(x: 200, y: 400)))
+    @Test(arguments: [240, 280, 335, 362, 390, 400])
+    func guideScalesWithPreview(side: CGFloat) {
+        let bounds = ScanGuide.bounds(in: CGSize(width: side, height: side))
+        #expect(abs(bounds.midX - side / 2) < 0.001)
+        #expect(abs(bounds.midY / side - 173.0 / 362) < 0.001)
+        #expect(bounds.width == bounds.height)
+        #expect(abs(bounds.height / side - 276.0 / 362) < 0.001)
     }
 }

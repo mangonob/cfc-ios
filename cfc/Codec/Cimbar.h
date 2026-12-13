@@ -13,9 +13,8 @@ typedef struct CFCTransmitter CFCTransmitter;
 
 typedef struct {
     int mode;           // 0 = auto, 4 = 4C, 66 = Bu, 67 = Bm, 68 = B
-    int chunks;
-    int capacity;
-    float progress;
+    size_t receivedBytes; // Unique fountain payload, capped at packed stream size.
+    size_t totalBytes;
     int state;          // 0 = scanning, 1 = complete, -1 = invalid, -2 = too large
     uint32_t transferID;
     const char *name;

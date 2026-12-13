@@ -1,38 +1,32 @@
 import SwiftUI
 
 struct ScanGuide: View {
-    var color: Color = .white
+    let locked: Bool
 
     var body: some View {
-        GeometryReader { geometry in
-            let side = min(geometry.size.width, geometry.size.height)
-            let corners = Self.path(in: geometry.size)
-            corners.stroke(.black, lineWidth: side * 3 / 256)
-            corners.stroke(color, lineWidth: side / 128)
+        GeometryReader { proxy in
+            let bounds = Self.bounds(in: proxy.size)
+            let scale = bounds.width / 276
+            ZStack {
+                Image(.guideOutline)
+                    .resizable()
+                    .frame(width: 281 * scale, height: 281 * scale)
+                Image(locked ? .guideLocked : .guideIdle)
+                    .resizable()
+                    .frame(width: 280 * scale, height: 280 * scale)
+                    .contentTransition(.opacity)
+            }
+            .position(x: bounds.midX, y: bounds.midY)
         }
         .allowsHitTesting(false)
         .accessibilityHidden(true)
     }
 
-    // 沿用 cfc 0.6.8 的短边比例，让四角始终围成居中的正方形。
-    static func path(in size: CGSize) -> Path {
-        let side = min(size.width, size.height)
-        let radius = side / 2 - side / 32
-        let length = side / 16
-        return Path { path in
-            for dx: CGFloat in [-1, 1] {
-                for dy: CGFloat in [-1, 1] {
-                    let x = size.width / 2 + dx * radius
-                    let y = size.height / 2 + dy * radius
-                    path.move(to: CGPoint(x: x - dx * length, y: y))
-                    path.addLine(to: CGPoint(x: x, y: y))
-                    path.addLine(to: CGPoint(x: x, y: y - dy * length))
-                }
-            }
-        }
+    // 设计稿以 362 pt 正方形为基准，四角的中心比预览中心高 8 pt。
+    static func bounds(in size: CGSize) -> CGRect {
+        let scale = min(size.width, size.height) / 362
+        let side = 276 * scale
+        return CGRect(x: (size.width - side) / 2, y: (size.height - side) / 2 - 8 * scale,
+                      width: side, height: side)
     }
-}
-
-#Preview("取景框", traits: .portrait) {
-    ScanGuide().background(.black).ignoresSafeArea()
 }

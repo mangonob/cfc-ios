@@ -7,7 +7,5 @@
 		<key>UIColorName</key>
 		<string>LaunchBackground</string>
 	</dict>
-	<key>UIStatusBarHidden</key>
-	<true/>
 </dict>
 </plist>

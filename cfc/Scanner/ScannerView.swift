@@ -4,90 +4,75 @@ import UniformTypeIdentifiers
 struct ScannerView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.openURL) private var openURL
+    @Environment(\.locale) private var systemLocale
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @AppStorage("theme") private var theme = AppTheme.system
+    @AppStorage("language") private var language = AppLanguage.system
     @State private var camera = CameraSession()
     @State private var state: CameraSession.State = .stopped
-    @State private var mode: CimbarMode?
-    @State private var lastMode = CimbarMode.standard
-    @State private var restart = 0
-    @State private var progress: Float = 0
-    @State private var signal = Color.white
-    @State private var lastFrame: ContinuousClock.Instant?
-    @State private var previousID: UInt32 = 0
-    @State private var received: ReceivedFile?
-    @State private var exporting = false
-    @State private var choosing = false
-    @State private var sending: URL?
-    @State private var failure: TransferFailure?
-
-    private struct Request: Equatable {
-        let active: Bool
-        let restart: Int
-    }
-
-    private var request: Request {
-        Request(
-            active: scenePhase == .active && sending == nil && !choosing && !exporting && failure == nil,
-            restart: restart
-        )
-    }
+    @State private var scanner = ScannerState()
+    @State private var locked = false
 
     var body: some View {
-        ZStack {
-            Color.black.ignoresSafeArea()
-            CameraPreview(camera: camera, isRunning: state == .running)
-                .ignoresSafeArea()
-                .opacity(state == .running ? 1 : 0)
-                .accessibilityHidden(true)
-            if let sending {
-                SendingView(url: sending) { error in
-                    failure = error
-                    self.sending = nil
+        let request = scanner.request(active: scenePhase == .active)
+        let locale = language.locale(system: systemLocale)
+        ReceiverScreen(
+            reception: scanner.reception, mode: scanner.mode, lastMode: scanner.lastMode,
+            canSwitchMode: scanner.canSwitchMode,
+            toggleMode: { scanner.toggleMode() },
+            openSettings: { scanner.openSettings() },
+            togglePause: { scanner.togglePause() },
+            cancelReception: { scanner.cancelReception() }
+        ) {
+            preview
+        }
+        .allowsHitTesting(!scanner.showingSettings)
+        .accessibilityHidden(scanner.showingSettings)
+        .overlay {
+            if scanner.showingSettings {
+                SettingsView(theme: $theme, language: $language) {
+                    scanner.closeSettings()
                 }
-                .id(sending)
-                .ignoresSafeArea()
-            } else {
-                scanner
+                .transition(.move(edge: .trailing))
             }
         }
-        .foregroundStyle(.white)
-        .statusBarHidden()
-        .contentShape(Rectangle())
-        .gesture(DragGesture(minimumDistance: 40).onEnded { gesture in
-            guard abs(gesture.translation.height) > 80,
-                  abs(gesture.translation.height) > abs(gesture.translation.width) else { return }
-            switchDirection()
-        })
-        .accessibilityAction(named: sending == nil ? "选择发送文件" : "返回扫描") {
-            switchDirection()
-        }
-        .fileImporter(isPresented: $choosing, allowedContentTypes: [.data]) { result in
-            switch result {
-            case .success(let url): sending = url
-            case .failure: failure = .unreadable
-            }
-        }
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.24), value: scanner.showingSettings)
         .fileExporter(
-            isPresented: $exporting, document: received,
-            contentType: received?.contentType ?? .data, defaultFilename: received?.name
+            isPresented: $scanner.exporting, document: scanner.received,
+            contentTypes: [scanner.received?.contentType ?? .data],
+            defaultFilename: scanner.received?.name
         ) { result in
-            if case .failure = result { failure = .export }
+            if case .failure = result { scanner.failure = .export }
+            scanner.finishExport()
+        } onCancellation: {
+            scanner.finishExport()
         }
-        .onChange(of: exporting) {
-            if !exporting { received = nil }
-        }
-        .alert(failure?.message ?? "", isPresented: Binding(
-            get: { failure != nil },
-            set: { if !$0 { failure = nil } }
+        .alert(LocalizedStringKey(scanner.failure?.message ?? ""), isPresented: Binding(
+            get: { scanner.failure != nil },
+            set: { if !$0 { scanner.failure = nil } }
         )) {
             Button("确定", role: .cancel) {}
         }
-        .task(id: request) { await scan() }
-        .task(id: lastFrame) {
-            guard let lastFrame else { return }
-            try? await Task.sleep(until: lastFrame.advanced(by: .milliseconds(500)), clock: .continuous)
-            if !Task.isCancelled { signal = .white }
+        .environment(\.locale, locale)
+        .environment(\.layoutDirection, locale.language.characterDirection == .rightToLeft ? .rightToLeft : .leftToRight)
+        .preferredColorScheme(theme.colorScheme)
+        .task(id: scanner.feed.id) { [feed = scanner.feed] in
+            for await event in feed.events.stream {
+                guard !Task.isCancelled, scanner.feed.id == feed.id else { return }
+                scanner.handle(event)
+            }
         }
-        .onChange(of: scenePhase == .active && (state == .running || sending != nil)) { _, active in
+        .task(id: request) { await updateCamera(request) }
+        .task(id: scanner.reception.lastFrame) {
+            guard let last = scanner.reception.lastFrame else {
+                locked = false
+                return
+            }
+            locked = true
+            try? await Task.sleep(until: last + .milliseconds(500), clock: .continuous)
+            if !Task.isCancelled { locked = false }
+        }
+        .onChange(of: scenePhase == .active && state == .running) { _, active in
             UIApplication.shared.isIdleTimerDisabled = active
         }
         .onDisappear {
@@ -96,38 +81,25 @@ struct ScannerView: View {
         }
     }
 
-    @ViewBuilder private var scanner: some View {
-        switch state {
-        case .running:
-            ScanGuide(color: signal).ignoresSafeArea()
-            if progress > 0 {
-                GeometryReader { geometry in
-                    let length = geometry.size.height * 0.75
-                    Rectangle()
-                        .frame(width: 4, height: length * CGFloat(progress))
-                        .frame(height: length, alignment: .bottom)
-                        .background(.black.opacity(0.65))
-                        .frame(maxHeight: .infinity)
-                        .padding(.leading, 4)
+    private var preview: some View {
+        ZStack {
+            CameraPreview(camera: camera, isRunning: state == .running)
+                .opacity(state == .running ? 1 : 0)
+                .accessibilityHidden(true)
+            if state == .running {
+                if scanner.reception.isPaused {
+                    Color.black.opacity(0.48)
                 }
-                .accessibilityElement()
-                .accessibilityLabel("接收进度")
-                .accessibilityValue(Text(progress, format: .percent.precision(.fractionLength(0))))
+                ScanGuide(locked: locked && !scanner.reception.isPaused)
+            } else {
+                cameraMessage
+                    .foregroundStyle(.white)
             }
-            Button {
-                mode = mode == nil ? lastMode : nil
-                previousID = 0
-                restart += 1
-            } label: {
-                Text(mode?.label ?? "自动")
-                    .font(.body.monospacedDigit().weight(.medium))
-                    .frame(minWidth: 48, minHeight: 44)
-                    .background(.black.opacity(0.55), in: .capsule)
-            }
-            .accessibilityLabel(mode == nil ? "锁定模式 \(lastMode.label)" : "恢复自动识别")
-            .padding(.trailing, 16)
-            .padding(.bottom, 8)
-            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+        }
+    }
+
+    @ViewBuilder private var cameraMessage: some View {
+        switch state {
         case .denied:
             VStack {
                 Text("相机访问已关闭")
@@ -142,55 +114,26 @@ struct ScannerView: View {
             Text("相机访问受限")
         case .unavailable:
             Text("相机不可用")
-        case .stopped:
+        case .running, .stopped:
             EmptyView()
         }
     }
 
-    private func switchDirection() {
-        guard !choosing, !exporting, failure == nil else { return }
-        if sending == nil {
-            choosing = true
-        } else {
-            mode = nil
-            previousID = 0
-            sending = nil
-        }
-    }
-
-    private func scan() async {
+    private func updateCamera(_ request: ScannerState.Request) async {
         guard !Task.isCancelled else { return }
-        progress = 0
-        signal = .white
-        guard request.active else {
-            state = .stopped
+        let result: CameraSession.State
+        switch request {
+        case .scan, .preview:
+            result = await camera.start(feed: scanner.feed, previewOnly: request == .preview)
+        case .suspend:
+            scanner.resetTiming()
+            await camera.suspend()
+            result = .stopped
+        case .stop:
             await camera.stop()
-            return
+            result = .stopped
         }
-        let (events, continuation) = AsyncStream.makeStream(of: ScanEvent.self, bufferingPolicy: .bufferingNewest(1))
-        let result = await camera.start(mode: mode, previousID: previousID, events: continuation)
         guard !Task.isCancelled else { return }
         state = result
-        guard result == .running else { return }
-        for await event in events {
-            guard !Task.isCancelled, request.active else { return }
-            switch event {
-            case let .progress(detected, fraction, strong):
-                lastMode = detected
-                mode = detected
-                progress = fraction
-                signal = strong ? .green : .yellow
-                lastFrame = .now
-            case let .received(id, detected, file):
-                lastMode = detected
-                mode = nil
-                previousID = id
-                received = file
-                exporting = true
-            case let .failed(id, error):
-                previousID = id
-                failure = error
-            }
-        }
     }
 }
