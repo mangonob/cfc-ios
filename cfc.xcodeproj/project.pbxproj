@@ -325,7 +325,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.cfc;
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mangonob.cfc;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_OBJC_BRIDGING_HEADER = cfc/Codec/Cimbar.h;
 			};
@@ -359,7 +359,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.example.cfc;
+				PRODUCT_BUNDLE_IDENTIFIER = cn.mangonob.cfc;
 				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
 				SWIFT_OBJC_BRIDGING_HEADER = cfc/Codec/Cimbar.h;
 			};
