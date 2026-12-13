@@ -2,7 +2,7 @@
 
 ## 2026-12-13 交接
 
-首版离线收发已在 `4470e9d` 接入，协议以 Android 0.6.8 所附版本为准。用户随后明确要求固定正向竖屏。仓库指南中的横屏描述和早期移植进度已过时，当前状态见[任务索引](../docs/tasks/README.md)和[进度](progress.md)。
+首版离线收发及固定正向竖屏已在 `461a465` 接入，协议以 Android 0.6.8 所附版本为准。已按用户要求设置[应用图标和纯黑启动屏](../docs/tasks/archive/DESIGN-008-app-icon-launch-screen.md)。仓库指南中的横屏描述和早期移植进度已过时，当前状态见[任务索引](../docs/tasks/README.md)和[进度](progress.md)。
 
 ## 接续工作
 

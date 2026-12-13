@@ -22,9 +22,22 @@
 		CCC000000000000000000007 /* AGENTS.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = AGENTS.md; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		CCC000000000000000000029 /* Exceptions for "cfc" folder in "cfc" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = CCC000000000000000000003 /* cfc */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		CCC000000000000000000008 /* cfc */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				CCC000000000000000000029 /* Exceptions for "cfc" folder in "cfc" target */,
+			);
 			path = cfc;
 			sourceTree = "<group>";
 		};
@@ -260,6 +273,7 @@
 		CCC000000000000000000024 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				DEVELOPMENT_TEAM = 658Q7J5C89;
 				ENABLE_PREVIEWS = YES;
@@ -275,10 +289,10 @@
 					"$(SRCROOT)/cfc/Codec/Vendor/libcorrect/include",
 					"$(SRCROOT)/cfc/Codec/Vendor/wirehair/include",
 				);
+				INFOPLIST_FILE = cfc/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = cfc;
 				INFOPLIST_KEY_NSCameraUsageDescription = "使用后置相机扫描动态 cimbar 码以接收文件。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -293,6 +307,7 @@
 		CCC000000000000000000025 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CLANG_CXX_LANGUAGE_STANDARD = "c++17";
 				DEVELOPMENT_TEAM = 658Q7J5C89;
 				ENABLE_PREVIEWS = YES;
@@ -308,10 +323,10 @@
 					"$(SRCROOT)/cfc/Codec/Vendor/libcorrect/include",
 					"$(SRCROOT)/cfc/Codec/Vendor/wirehair/include",
 				);
+				INFOPLIST_FILE = cfc/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = cfc;
 				INFOPLIST_KEY_NSCameraUsageDescription = "使用后置相机扫描动态 cimbar 码以接收文件。";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",

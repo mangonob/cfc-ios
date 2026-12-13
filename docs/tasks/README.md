@@ -31,6 +31,7 @@ docs/tasks/
 | [DOCS-003](archive/DOCS-003-repository-guidelines.md) | 中文仓库指南与 Memory Bank 规则 | 已完成 | — |
 | [DOCS-004](archive/DOCS-004-task-management.md) | 接入任务台账与 Xcode 文档导航 | 已完成 | — |
 | [DOCS-005](archive/DOCS-005-initialize-memory-bank.md) | 初始化 Cline Memory Bank | 已完成 | — |
+| [DESIGN-008](archive/DESIGN-008-app-icon-launch-screen.md) | 设置应用图标与纯黑启动屏 | 已完成 | — |
 
 ## 编号前缀
 
